@@ -1,0 +1,23 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "data": {
+                    "label": "Bezeichnung",
+                    "language": "Sprache",
+                    "period": "Aktualisierungsintervall"
+                }
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "language": "Sprache",
+                    "period": "Aktualisierungsintervall"
+                }
+            }
+        }
+    }
+}
