@@ -1,0 +1,23 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "data": {
+                    "label": "Label",
+                    "language": "Taal",
+                    "period": "Bijwerkinterval"
+                }
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "language": "Taal",
+                    "period": "Bijwerkinterval"
+                }
+            }
+        }
+    }
+}

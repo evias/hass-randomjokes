@@ -1,0 +1,23 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "data": {
+                    "label": "Etichetta",
+                    "language": "Lingua",
+                    "period": "Periodo di aggiornamento"
+                }
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "language": "Lingua",
+                    "period": "Periodo di aggiornamento"
+                }
+            }
+        }
+    }
+}

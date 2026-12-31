@@ -1,0 +1,23 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "data": {
+                    "label": "Libellé",
+                    "language": "Langue",
+                    "period": "Période de mise à jour"
+                }
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "language": "Langue",
+                    "period": "Période de mise à jour"
+                }
+            }
+        }
+    }
+}
