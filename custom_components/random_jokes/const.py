@@ -18,3 +18,5 @@ PERIODS = {
 }
 
 LANGUAGES = ["en", "es", "fr", "de", "nl", "it"]
+
+SERVICE_GET_RANDOM_JOKE = "get_random_joke"

@@ -1,0 +1,7 @@
+get_random_joke:
+  name: Get random joke
+  description: Pick a new random joke for one or more Random Jokes sensors.
+  target:
+    entity:
+      integration: random_jokes
+      domain: sensor
