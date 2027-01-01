@@ -1,0 +1,18 @@
+# This is a basic workflow that is manually triggered
+
+name: Manual workflow
+
+on:
+  - workflow_dispatch
+
+jobs:
+  hacs:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout latest
+      uses: "actions/checkout@v4"
+    - name: HACS Action
+      uses: hacs/action@22.5.0
+    - name: HACS Hassfest
+      uses: "home-assistant/actions/hassfest@master"
