@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Random Jokes](./custom_components/random_jokes/brand/hass-randomjokes-cover.png)](https://buymeacoffee.com/evias)
+[![Random Jokes](./images/hass-randomjokes-cover.png)](https://buymeacoffee.com/evias)
 
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-blue.svg)](https://github.com/hacs/integration)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -24,7 +24,7 @@ Each configured entry creates a `sensor.random_joke_xxx` entity. The sensor **st
 
 ## Installation
 
-### Add to my HomeAssistant
+### Add to your HomeAssistant
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=evias&repository=hass-randomjokes)
 
