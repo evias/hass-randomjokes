@@ -44,10 +44,10 @@ def pick_random_joke(jokes: list[str]) -> str:
 class RandomJokesCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     """Coordinator that periodically picks a random joke."""
 
-    def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
+    async def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
         """Initialize the coordinator."""
         self.entry = entry
-        self._jokes = load_jokes(entry.data[CONF_LANGUAGE])
+        self._jokes = await load_jokes(entry.data[CONF_LANGUAGE])
         super().__init__(
             hass,
             _LOGGER,
