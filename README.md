@@ -2,8 +2,11 @@
 
 [![Random Jokes](./custom_components/random_jokes/brand/hass-randomjokes-cover.png)](https://buymeacoffee.com/evias)
 
+<p align="center">
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-blue.svg)](https://github.com/hacs/integration)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Version](https://img.shields.io/github/v/tag/evias/hass-randomjokes)](https://github.com/evias/hass-randomjokes)
+</p>
 
 A [Home Assistant](https://www.home-assistant.io) custom integration that delivers a **random joke** on a schedule you choose, in the language you choose. 🎭
 
@@ -19,7 +22,11 @@ Each configured entry creates a `sensor.random_joke_xxx` entity. The sensor **st
 
 ## Installation
 
-### HACS (Marketplace) — recommended
+### Add to my HomeAssistant
+
+[![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=evias&repository=hass-randomjokes)
+
+### Marketplace (HACS) — recommended
 
 1. Make sure [HACS](https://hacs.xyz) is installed.
 2. Add this repository to HACS as a **custom repository** (category: *Integration*):
