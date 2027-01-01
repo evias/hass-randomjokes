@@ -11,7 +11,7 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, hass
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from .const import CONF_LANGUAGE, CONF_LABEL, CONF_PERIOD, DOMAIN, PERIODS, SERVICE_GET_RANDOM_JOKE
@@ -23,14 +23,17 @@ PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BUTTON]
 
 JOKE_DIR = Path(__file__).parent / "jokes"
 
+def read_jokes_file(path: Path, file: str) -> list[str]:
+    with path.open(encoding="utf-8") as file:
+        return json.load(file)["jokes"]
 
-def load_jokes(language: str) -> list[str]:
+async def load_jokes(language: str) -> list[str]:
     """Load the bundled jokes for a language, falling back to English."""
     path = JOKE_DIR / f"{language}.json"
     if not path.exists():
         path = JOKE_DIR / "en.json"
-    with path.open(encoding="utf-8") as file:
-        return json.load(file)["jokes"]
+
+    return await hass.async_add_executor_job(read_jokes_file)
 
 
 def pick_random_joke(jokes: list[str]) -> str:
