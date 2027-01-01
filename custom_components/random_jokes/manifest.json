@@ -1,6 +1,7 @@
 {
   "domain": "random_jokes",
   "name": "Random Jokes",
+  "categories": ["local_services"],
   "codeowners": ["@evias"],
   "config_flow": true,
   "documentation": "https://github.com/evias/hass-randomjokes",
@@ -8,5 +9,5 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/evias/hass-randomjokes/issues",
   "requirements": [],
-  "version": "0.1.3"
+  "version": "0.1.4"
 }
