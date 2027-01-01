@@ -51,7 +51,7 @@ class RandomJokesConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         config_entry: config_entries.ConfigEntry,
     ) -> RandomJokesOptionsFlow:
         """Get the options flow for this handler."""
-        return RandomJokesOptionsFlow(config_entry)
+        return RandomJokesOptionsFlow()
 
 
 class RandomJokesOptionsFlow(config_entries.OptionsFlow):
