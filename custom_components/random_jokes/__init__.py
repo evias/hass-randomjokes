@@ -11,7 +11,7 @@ from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
-from homeassistant.core import HomeAssistant, hass
+from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
 from .const import CONF_LANGUAGE, CONF_LABEL, CONF_PERIOD, DOMAIN, PERIODS, SERVICE_GET_RANDOM_JOKE
