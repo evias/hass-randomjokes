@@ -1,12 +1,14 @@
 # Random Jokes for Home Assistant
 
+<div align="center">
+
 [![Random Jokes](./custom_components/random_jokes/brand/hass-randomjokes-cover.png)](https://buymeacoffee.com/evias)
 
-<p align="center">
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-blue.svg)](https://github.com/hacs/integration)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Version](https://img.shields.io/github/v/tag/evias/hass-randomjokes)](https://github.com/evias/hass-randomjokes)
-</p>
+
+</div>
 
 A [Home Assistant](https://www.home-assistant.io) custom integration that delivers a **random joke** on a schedule you choose, in the language you choose. 🎭
 
