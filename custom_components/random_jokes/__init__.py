@@ -27,7 +27,7 @@ def read_jokes_file(path: Path) -> list[str]:
     with path.open(encoding="utf-8") as file:
         return json.load(file)["jokes"]
 
-async def load_jokes(language: str) -> list[str]:
+async def load_jokes(hass: HomeAssistant, language: str) -> list[str]:
     """Load the bundled jokes for a language, falling back to English."""
     path = JOKE_DIR / f"{language}.json"
     if not path.exists():
@@ -56,7 +56,7 @@ class RandomJokesCoordinator(DataUpdateCoordinator[dict[str, Any]]):
 
     async def _async_setup(self) -> None:
         """Execute asynchronous initialization logic."""
-        self._jokes = await load_jokes(self.entry.data[CONF_LANGUAGE])
+        self._jokes = await load_jokes(self.hass, self.entry.data[CONF_LANGUAGE])
 
     async def _async_update_data(self) -> dict[str, Any]:
         """Pick a new random joke."""
