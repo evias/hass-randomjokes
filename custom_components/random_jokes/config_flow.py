@@ -57,10 +57,6 @@ class RandomJokesConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 class RandomJokesOptionsFlow(config_entries.OptionsFlow):
     """Handle options for Random Jokes entries."""
 
-    def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
-        """Initialize options flow."""
-        self.config_entry = config_entry
-
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None
     ) -> FlowResult:
