@@ -23,7 +23,7 @@ PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BUTTON]
 
 JOKE_DIR = Path(__file__).parent / "jokes"
 
-def read_jokes_file(path: Path, file: str) -> list[str]:
+def read_jokes_file(path: Path) -> list[str]:
     with path.open(encoding="utf-8") as file:
         return json.load(file)["jokes"]
 
@@ -33,7 +33,7 @@ async def load_jokes(language: str) -> list[str]:
     if not path.exists():
         path = JOKE_DIR / "en.json"
 
-    return await hass.async_add_executor_job(read_jokes_file)
+    return await hass.async_add_executor_job(read_jokes_file, path)
 
 
 def pick_random_joke(jokes: list[str]) -> str:
