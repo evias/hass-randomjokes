@@ -23,14 +23,17 @@ PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.BUTTON]
 
 JOKE_DIR = Path(__file__).parent / "jokes"
 
+def read_jokes_file(path: Path) -> list[str]:
+    with path.open(encoding="utf-8") as file:
+        return json.load(file)["jokes"]
 
-def load_jokes(language: str) -> list[str]:
+async def load_jokes(hass: HomeAssistant, language: str) -> list[str]:
     """Load the bundled jokes for a language, falling back to English."""
     path = JOKE_DIR / f"{language}.json"
     if not path.exists():
         path = JOKE_DIR / "en.json"
-    with path.open(encoding="utf-8") as file:
-        return json.load(file)["jokes"]
+
+    return await hass.async_add_executor_job(read_jokes_file, path)
 
 
 def pick_random_joke(jokes: list[str]) -> str:
@@ -44,13 +47,16 @@ class RandomJokesCoordinator(DataUpdateCoordinator[dict[str, Any]]):
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
         """Initialize the coordinator."""
         self.entry = entry
-        self._jokes = load_jokes(entry.data[CONF_LANGUAGE])
         super().__init__(
             hass,
             _LOGGER,
             name=f"random_jokes_{entry.entry_id}",
             update_interval=timedelta(seconds=PERIODS[entry.data[CONF_PERIOD]]),
         )
+
+    async def _async_setup(self) -> None:
+        """Execute asynchronous initialization logic."""
+        self._jokes = await load_jokes(self.hass, self.entry.data[CONF_LANGUAGE])
 
     async def _async_update_data(self) -> dict[str, Any]:
         """Pick a new random joke."""
